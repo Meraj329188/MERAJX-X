@@ -31,7 +31,7 @@ jobs:
     steps:
       - id: v
         env:
-          INPUT: ${{ inputs.version || github.ref_name }}
+          INPUT: 2.1.3
         run: |
           v="${INPUT#v}"
           if ! echo "$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$'; then
