@@ -1024,3 +1024,25 @@ input,textarea {-webkit-user-select:text;user-select:text}
 .hopi span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .mm{position:relative;z-index:1;font-size:64px;font-weight:900;line-height:1;font-family:sans-serif}
+.slinks .tg{grid-column:1/-1}
+
+/* ===== MERAJX HUD theme: looks only, no logic ===== */
+.app{background-image:linear-gradient(rgba(128,128,128,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(128,128,128,.07) 1px,transparent 1px);background-size:32px 32px}
+.app .orb{width:200px;height:200px;overflow:visible;margin:20px 0;border:1px solid var(--line);box-shadow:inset 0 0 40px rgba(128,128,128,.18),0 18px 50px rgba(0,0,0,.35)}
+.app .orb::before{content:"";position:absolute;inset:-12px;border:0;border-radius:50%;opacity:1;box-shadow:none;background:conic-gradient(transparent 0 55%,var(--fg));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:mx-spin 7s linear infinite;pointer-events:none}
+.app .orb::after{content:"";position:absolute;inset:-24px;border:1px dashed rgba(128,128,128,.45);border-radius:50%;background:none;box-shadow:none;opacity:1;animation:mx-spin 40s linear infinite reverse;pointer-events:none}
+.app .orb.busy::before{animation-duration:.9s;background:conic-gradient(transparent 0 25%,var(--fg))}
+.app .orb.busy::after{animation-duration:6s}
+.app .orb.on{box-shadow:inset 0 0 40px rgba(48,209,88,.25),0 0 60px rgba(48,209,88,.35)}
+.app .orb.on::before{background:conic-gradient(var(--green),transparent,var(--green))}
+.app .orb.on::after{border-color:var(--green);border-style:solid;animation:mx-pulse 2.4s ease-out infinite}
+.app .orb .mm{font-size:84px;letter-spacing:-4px;text-shadow:0 0 22px rgba(128,128,128,.55)}
+.app .orb:active{transform:scale(.95)}
+.app .st{margin-top:14px;padding:8px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(128,128,128,.08);letter-spacing:.5px}
+.app .stats .chip{border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(128,128,128,.16),rgba(128,128,128,.04));padding-top:9px;padding-bottom:9px}
+.app .amode{border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.app .acc{border-radius:18px;border:1px solid var(--line);background-image:linear-gradient(160deg,rgba(128,128,128,.12),transparent 60%)}
+.app button:active,.app .slinks a:active{filter:brightness(1.25)}
+@keyframes mx-spin{to{transform:rotate(360deg)}}
+@keyframes mx-pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.12);opacity:0}}
+@media (prefers-reduced-motion:reduce){.app .orb::before,.app .orb::after{animation:none}}
