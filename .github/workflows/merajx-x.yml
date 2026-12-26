@@ -109,7 +109,7 @@ jobs:
       - name: One APK per ABI (64-bit)
         run: |
           mkdir -p abi
-          for t in aarch64-linux-android x86_64-linux-android; do
+          for t in aarch64-linux-android; do
             dx bundle --platform android --release --package-types apk --target $t \
               --no-default-features --features mobile
             cp "$(find target/dx -name '*.apk' -newer Cargo.toml | head -n1)" "abi/$t.apk"
@@ -121,6 +121,7 @@ jobs:
       # compiled in), so a CI-only patched copy that drops that guard is used for this one build.
       - name: APK for 32-bit ARM (armeabi-v7a)
         id: arm32
+        if: false
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -285,8 +286,6 @@ jobs:
               make(path, [pick])
               outs[path] = {"arm64-v8a": "XVPN-arm64-v8a.apk", "armeabi-v7a": "XVPN-armeabi-v7a.apk"}[pick[1]]
           # ... and one universal APK with every ABI
-          make("abi/universal-unsigned.apk", ABIS)
-          outs["abi/universal-unsigned.apk"] = "XVPN-universal.apk"
           json.dump(outs, open("abi/outputs.json", "w"))
           PY
           BT=$(ls -d $ANDROID_HOME/build-tools/34.0.0)
